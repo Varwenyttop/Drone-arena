@@ -1,1 +1,7 @@
-{"appId":"com.dronearena.game","appName":"Дрон-Арена","webDir":"www"}
+{
+  "appId": "com.dronarena.game",
+  "appName": "Дрон-Арена",
+  "webDir": "www",
+  "backgroundColor": "#120e1a",
+  "android": { "allowMixedContent": true }
+}
