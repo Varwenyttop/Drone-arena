@@ -17,20 +17,34 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Install dependencies
-        run: npm install
-
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: 'zulu'
           java-version: '17'
 
+      - name: Install dependencies
+        run: npm install
+
+      - name: Download three.js
+        run: |
+          curl -fL -o www/three.min.js https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js
+          sed -i 's#https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js#three.min.js#' www/index.html
+
       - name: Add Android Platform
         run: npx cap add android
 
+      - name: Generate App Icons and Splash
+        run: npx @capacitor/assets generate --android
+
+      - name: Set Landscape and MainActivity
+        run: |
+          MF=android/app/src/main/AndroidManifest.xml
+          sed -i 's#<activity#<activity android:screenOrientation="sensorLandscape"#' "$MF"
+          cp native/MainActivity.java android/app/src/main/java/com/dronarena/game/MainActivity.java
+
       - name: Sync Capacitor
-        run: npx cap sync
+        run: npx cap sync android
 
       - name: Build Android APK
         run: |
@@ -41,5 +55,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: drone-arena-apk
+          name: Dron-Arena-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
