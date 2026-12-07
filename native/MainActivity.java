@@ -1,4 +1,3 @@
-java
 package com.dronarena.game;
 
 import android.os.Bundle;
