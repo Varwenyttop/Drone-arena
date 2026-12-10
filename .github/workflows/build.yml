@@ -37,11 +37,13 @@ jobs:
       - name: Generate App Icons and Splash
         run: npx @capacitor/assets generate --android
 
-      - name: Set Landscape and MainActivity
+      - name: Set Landscape and Copy Native Files
         run: |
           MF=android/app/src/main/AndroidManifest.xml
           sed -i 's#<activity#<activity android:screenOrientation="sensorLandscape"#' "$MF"
           cp native/MainActivity.java android/app/src/main/java/com/dronarena/game/MainActivity.java
+          cp native/TtsPlugin.java android/app/src/main/java/com/dronarena/game/TtsPlugin.java
+          sed -i 's#</manifest>#    <queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries>\n</manifest>#' "$MF"
 
       - name: Sync Capacitor
         run: npx cap sync android
