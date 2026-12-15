@@ -52,14 +52,36 @@ svg.rt{width:min(96vw,calc(100vh - 150px),520px);height:auto;flex:0 0 auto;touch
 #ov .mb button#go,#ov .mb button.bk{grid-column:1/-1}
 #ov label{font-size:12px;margin:2px 6px}#mn button{padding:5px 9px;font-size:12px}
 }
+
+/* v10.6: портреты комментаторов и сюжетный экран */
+#cm{align-items:center;gap:9px}
+#cm canvas{width:56px;height:56px;flex:none;image-rendering:pixelated;border:2px solid var(--cc,#fff);border-radius:6px;background:#120a22;box-shadow:0 0 10px var(--cc,#fff)}
+#cm .lv{position:absolute;top:-9px;right:10px;font-size:9px;letter-spacing:2px;color:#ff3050;background:#000c;padding:1px 6px;border-radius:3px}#cm .lv::before{content:'\25CF ';animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.2}}
+#hosts{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 6px}#hosts canvas{width:72px;height:72px;image-rendering:pixelated;border:2px solid #4a3a6a;border-radius:8px;background:#120a22}
+#hsC{font-size:13px;max-width:210px;text-align:left;line-height:1.3;min-height:34px}#hsC b{display:block;font-size:10px;letter-spacing:2px}
+@media(max-height:520px){#hosts canvas{width:44px;height:44px}#hosts{margin:0 0 2px}#hsC{font-size:11px;min-height:0}}
+#st{position:fixed;inset:0;z-index:70;display:none;flex-direction:column;justify-content:flex-end;background:radial-gradient(ellipse at 50% 30%,#1c1034 0,#06030c 80%);user-select:none;-webkit-user-select:none;cursor:pointer}
+#st::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0000 0 3px,#0003 3px 4px);pointer-events:none}
+#stT{position:absolute;top:12%;left:0;right:0;text-align:center;font:bold 24px monospace;letter-spacing:4px;color:#25d6ff;text-shadow:0 0 12px #25d6ff;transition:opacity .8s;padding:0 12px}
+#stP{display:flex;justify-content:space-between;align-items:flex-end;padding:0 4vw;margin-bottom:-4px;position:relative}
+#stP canvas{width:min(34vw,200px,30vh);height:min(34vw,200px,30vh);image-rendering:pixelated;border:3px solid var(--c,#fff);border-radius:10px;background:#120a22;box-shadow:0 0 18px var(--c,#fff);transition:filter .2s,transform .2s}
+#stP canvas.dim{filter:brightness(.38) saturate(.5);transform:translateY(10px) scale(.94);box-shadow:none}
+#stB{position:relative;margin:0 3vw calc(env(safe-area-inset-bottom,0px) + 14px);padding:12px 18px 14px;background:rgba(8,4,18,.94);border:2px solid var(--c,#fff);border-radius:8px;min-height:96px}
+#stN{display:block;font-size:12px;letter-spacing:3px;margin-bottom:4px;font-weight:bold}#stX{font-size:17px;line-height:1.4}
+#stB i{position:absolute;right:14px;bottom:6px;font-style:normal;color:var(--c,#fff);animation:bl 1s infinite}
+#stS{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;background:#0008;color:#cdeff5;border:1px solid #5ff0ff88;border-radius:8px;padding:8px 14px;font:13px sans-serif;z-index:2}
+@media(max-height:520px){#stX{font-size:14px}#stB{min-height:70px;padding:8px 14px}#stT{font-size:18px;top:8%}}
+#cpL{font-size:13px;line-height:1.7;margin:8px 0;text-align:left;display:inline-block}
 </style></head><body>
 <div id="hud"><div id="w"></div><div id="hp"></div><div id="cd"></div></div>
 <div id="cx"></div><div id="pz">II</div><div id="fl"></div><div id="msg"></div><div id="cm"></div>
-<div id="ov"><div id="p0" class="pn"><h1>ДРОН-АРЕНА</h1><small id="bs"></small><div class="mb"><button id="go">ИГРАТЬ</button><button data-p="p5">РЕЖИМЫ</button><button data-p="p1">НАСТРОЙКИ</button><button data-p="p4">МУЛЬТИПЛЕЕР</button><button data-p="p2">КАК ИГРАТЬ</button></div></div><div id="p2" class="pn"><h2>КАК ИГРАТЬ</h2>
+<div id="st"><button id="stS">ПРОПУСТИТЬ ▸</button><div id="stT"></div><div id="stP"><canvas id="stL" width="96" height="96"></canvas><canvas id="stR" width="96" height="96"></canvas></div><div id="stB"><b id="stN"></b><span id="stX"></span><i>▼</i></div></div>
+<div id="ov"><div id="p0" class="pn"><h1>ДРОН-АРЕНА</h1><div id="hosts"><canvas id="hs0" width="72" height="72"></canvas><div id="hsC"></div><canvas id="hs1" width="72" height="72"></canvas></div><small id="bs"></small><div class="mb"><button id="go">ИГРАТЬ</button><button data-p="p6">КАМПАНИЯ</button><button data-p="p5">РЕЖИМЫ</button><button data-p="p1">НАСТРОЙКИ</button><button data-p="p4">МУЛЬТИПЛЕЕР</button><button data-p="p2">КАК ИГРАТЬ</button></div></div><div id="p2" class="pn"><h2>КАК ИГРАТЬ</h2>
 <p>Вы — человеческое сознание в роботе-гладиаторе. Один удар меча — и враг рассыпается на вокселы. Выживите в волнах.</p>
 <p><b>ПК:</b> WASD — ход, мышь — обзор, ЛКМ — удар, Пробел — прыжок, Shift — рывок, F — пинок, B/ПКМ — щит, 1–5 — оружие.<br><b>Телефон:</b> левый палец — ход, правый — обзор, кнопки справа.</p>
 <p>Удар отражает стрелы врагов. Враги: мечники, стрелки, камикадзе-дроны, босс-молотобоец, пауки-прыгуны, подрывники, щитоносцы (бейте сбоку или молотом), снайперы, ремонтники (лечат врагов — убивайте первыми) и фантомы.</p>
-<div class="mb"><button class="bk">НАЗАД</button></div></div><div id="p1" class="pn"><h2>НАСТРОЙКИ</h2><small>Саундтрек</small><div id="mn"></div><label>Музыка <input id="vm" type="range" min="0" max="1" step=".05" value=".6"></label><label>Эффекты <input id="vs" type="range" min="0" max="1" step=".05" value=".7"></label><br><label>Чувствительность <input id="sn" type="range" min=".4" max="2" step=".1" value="1"></label><div class="mb"><button id="gq">Графика: высокая</button><button id="cmT">Комментаторы: вкл</button><button id="cmV">Голос: вкл</button><button class="bk">НАЗАД</button></div></div><div id="p5" class="pn"><h2>РЕЖИМЫ</h2><p><b>Босс-раш:</b> только боссы, с каждой парой волн их больше (до 3).<br><b>Выживание:</b> с 2-й волны случайный модификатор: турбо, туман, хрупкость, элита, рой. За волну +1 очко.<br><b>Орда:</b> враги прибывают непрерывно, пока не кончится резерв волны. +1 очко.<br><b>Дуэли чемпионов:</b> по одному сильному противнику (марки выше), на 5-й волне босс. +2 очка.<br><b>Один удар:</b> любое попадание убивает; броня, щит и клоны работают. +2 очка.<br><b>Блиц:</b> на волну дан лимит времени; не успели — конец. Быстро — +1 очко.</p><div class="mb"><button data-gm="0">КЛАССИКА</button><button data-gm="1">БОСС-РАШ</button><button data-gm="2">ВЫЖИВАНИЕ</button><button data-gm="3">ОРДА</button><button data-gm="4">ДУЭЛИ ЧЕМПИОНОВ</button><button data-gm="5">ОДИН УДАР</button><button data-gm="6">БЛИЦ</button><button class="bk">НАЗАД</button></div></div><div id="p3" class="pn"><h2 id="t3"></h2><p id="r3"></p><div class="mb"><button id="rs">ПРОДОЛЖИТЬ</button><button id="rp">ЗАНОВО</button><button data-p="p1" data-pf="p3">НАСТРОЙКИ</button><button id="ml" style="display:none">В ЛОББИ</button><button id="mm">В МЕНЮ</button></div></div><div id="p4" class="pn"><h2>МУЛЬТИПЛЕЕР</h2><div id="m0" class="mb"><button id="mR">СОЗДАТЬ КОМНАТУ (код)</button><button id="mRJ0">ВОЙТИ ПО КОДУ</button><button id="mH">Вручную: я хост</button><button id="mJ">Вручную: я гость</button><button class="bk">НАЗАД</button></div>
+<div class="mb"><button class="bk">НАЗАД</button></div></div><div id="p1" class="pn"><h2>НАСТРОЙКИ</h2><small>Саундтрек</small><div id="mn"></div><label>Музыка <input id="vm" type="range" min="0" max="1" step=".05" value=".6"></label><label>Эффекты <input id="vs" type="range" min="0" max="1" step=".05" value=".7"></label><br><label>Чувствительность <input id="sn" type="range" min=".4" max="2" step=".1" value="1"></label><div class="mb"><button id="gq">Графика: высокая</button><button id="cmT">Комментаторы: вкл</button><button id="cmV">Голос: вкл</button><button class="bk">НАЗАД</button></div></div><div id="p5" class="pn"><h2>РЕЖИМЫ</h2><p><b>Босс-раш:</b> только боссы, с каждой парой волн их больше (до 3).<br><b>Выживание:</b> с 2-й волны случайный модификатор: турбо, туман, хрупкость, элита, рой. За волну +1 очко.<br><b>Орда:</b> враги прибывают непрерывно, пока не кончится резерв волны. +1 очко.<br><b>Дуэли чемпионов:</b> по одному сильному противнику (марки выше), на 5-й волне босс. +2 очка.<br><b>Один удар:</b> любое попадание убивает; броня, щит и клоны работают. +2 очка.<br><b>Блиц:</b> на волну дан лимит времени; не успели — конец. Быстро — +1 очко.</p><div class="mb"><button data-gm="0">КЛАССИКА</button><button data-gm="1">БОСС-РАШ</button><button data-gm="2">ВЫЖИВАНИЕ</button><button data-gm="3">ОРДА</button><button data-gm="4">ДУЭЛИ ЧЕМПИОНОВ</button><button data-gm="5">ОДИН УДАР</button><button data-gm="6">БЛИЦ</button><button class="bk">НАЗАД</button></div></div><div id="p6" class="pn"><h2>КАМПАНИЯ · ПОСЛЕДНИЙ СЕЗОН</h2><p>Вы — номер семь, должник корпорации, чьё сознание загрузили в боевого робота. Семь глав, двадцать одна волна, босс в конце — и ОРАКУЛ, который управляет ареной. Между волнами — бот обновлений. Прогресс сохраняется после каждой главы.</p><div id="cpL"></div><div class="mb"><button id="cpN">НОВАЯ КАМПАНИЯ</button><button id="cpC">ПРОДОЛЖИТЬ</button><button class="bk">НАЗАД</button></div></div><div id="p3" class="pn"><h2 id="t3"></h2><p id="r3"></p><div class="mb"><button id="rs">ПРОДОЛЖИТЬ</button><button id="rp">ЗАНОВО</button><button data-p="p1" data-pf="p3">НАСТРОЙКИ</button><button id="ml" style="display:none">В ЛОББИ</button><button id="mm">В МЕНЮ</button></div></div><div id="p4" class="pn"><h2>МУЛЬТИПЛЕЕР</h2><div id="m0" class="mb"><button id="mR">СОЗДАТЬ КОМНАТУ (код)</button><button id="mRJ0">ВОЙТИ ПО КОДУ</button><button id="mH">Вручную: я хост</button><button id="mJ">Вручную: я гость</button><button class="bk">НАЗАД</button></div>
 <div id="m4" class="mx"><small>Код комнаты — назовите его другу:</small><div id="mRC" style="font:bold 34px monospace;letter-spacing:6px;color:var(--ac)">------</div><button id="mRS">Поделиться кодом</button><small>Лобби откроется, когда друг введёт код.</small></div>
 <div id="m5" class="mx"><small>Введите код комнаты хоста:</small><input id="mRI" maxlength="6" autocapitalize="characters" autocomplete="off" style="font:bold 28px monospace;letter-spacing:6px;text-align:center;text-transform:uppercase;padding:8px"><button id="mRJ">ВОЙТИ</button></div>
 <div id="m3" class="mx"><b>ЛОББИ</b><small id="lbP"></small><label>Режим <select id="mM"><option value="1">Дуэль</option><option value="3">Царь горы (зона)</option><option value="2">Коопер: волны</option><option value="4">Коопер: босс-раш</option></select></label><label>Локация <select id="mL"></select></label><label>Победы в дуэли <select id="mW"><option value="2">до 2</option><option value="3" selected>до 3</option><option value="5">до 5</option></select></label><small id="lbI"></small><small id="lbS"></small><button id="lbG">ГОТОВ</button></div>
@@ -270,7 +292,7 @@ function gnd(x,z){let h=0;for(const c of COL)if(x>c.x0-.3&&x<c.x1+.3&&z>c.z0-.3&
 const hud=()=>{tgtArrow();$('ebf').style.width=(EN/(100+25*U.dsh)*100)+'%';$('w').textContent=NT.on&&DU()?(NT.mode===3?'ЗОНА '+(NT.kz[0]|0)+' : '+(NT.kz[1]|0)+' / '+KT+' · '+LN[locI]:'ДУЭЛЬ '+NT.sc[0]+' : '+NT.sc[1]+' (до '+NT.wn+') · '+LN[locI]):'ВОЛНА '+wave+modTag()+'   ВРАГИ '+en.length+(U.clone?'   🧬×'+U.clone:'');$('hp').textContent='Целостность '+Math.max(0,Math.round(P.ih/IM*100))+'%'+(P.la?'':' · левая рука потеряна')+(P.lg<2?' · ноги '+P.lg+'/2':'');$('cd').textContent=''+(U.jet?'  Топливо '+(fuel*100|0)+'%':'')+'  Очки '+pts+(wp==1?'  Щит '+shE.toFixed(1):'')+'  ['+WN[wp]+' 1-8]'};
 function say(t,s){$('msg').textContent=t;setTimeout(()=>$('msg').textContent='',s||2200)}
 // ===== комментаторы =====
-const CMW=[['БОЛТ','#ffc040',.8],['ВОЛЬТАЖ','#ff6ad8',1.5]],CM={on:1,v:1,q:[],busy:0,last:0,tm:0};let cmK=0,cmM=0,cmLT=0,CMLS={};
+const CMW=[['БОЛТ','#ffc040',.8],['ВОЛЬТАЖ','#ff6ad8',1.5],['МЕХАНИК','#60e080',1],['ОРАКУЛ','#ff4050',.7],['№7','#25d6ff',1]],CM={on:1,v:1,q:[],busy:0,last:0,tm:0,ai:0,who:0,mood:'n',end:0};let cmK=0,cmM=0,cmLT=0,CMLS={};
 try{CM.on=localStorage.cmS!='0'?1:0;CM.v=localStorage.cmV!='0'?1:0}catch(e){}
 const CMD={
 s0:[[[0,'Добро пожаловать на Дрон-Арену, зрители! Сегодня снова прольётся масло!'],[1,'И полетят детали. Надеюсь, у новичка запасные руки в комплекте.']],[[1,'Новый участник на арене. Ставлю на пять минут.'],[0,'Не слушайте её! Покажи им, на что способен твой корпус!']]],
@@ -336,7 +358,7 @@ n_sniper:[[[1,'Снайпер. Видишь красную линию — ухо
 n_healer:[[[0,'Ремонтник! Чинит врагов на лету!'],[1,'Убей первым. Иначе будет вечный бой.']]],
 n_phantom:[[[1,'Фантом. Его почти не видно.'],[0,'Слушай удар за спиной и бей в ответ!']]],
 d:[[[0,'Эх! Мы ещё увидимся на арене!'],[1,'Скорее всего — на запчасти.']]]};
-function cmReset(){CM.q.length=0;clearTimeout(CM.tm);CM.busy=0;const e=$('cm');if(e)e.style.display='none';cmK=0;cmM=0;cmLT=0;cmStop()}
+function cmReset(){CM.q.length=0;clearTimeout(CM.tm);clearInterval(CM.ai);CM.ai=0;CM.busy=0;const e=$('cm');if(e)e.style.display='none';cmK=0;cmM=0;cmLT=0;cmStop()}
 /* VOX — собственный формантный синтезатор русской речи (без Google/системного TTS) */
 const VOX=(function(){
 const SR=22050,PI=Math.PI;
@@ -499,20 +521,25 @@ function render(text,V){
  return o2}
 const VOICES=[
  {f0:142,tract:1.07,rate:1.08,acc:.2,gain:1,breath:1.1,jit:.012,shim:.1,vib:.004,room:1,lp:.62,seed:3},
- {f0:100,tract:.92,rate:.92,acc:.075,gain:1,breath:.8,jit:.02,shim:.22,vib:.0,room:1.1,lp:.55,seed:9}];
+ {f0:100,tract:.92,rate:.92,acc:.075,gain:1,breath:.8,jit:.02,shim:.22,vib:.0,room:1.1,lp:.55,seed:9},
+ {f0:118,tract:1.0,rate:1.12,acc:.14,gain:1,breath:.9,jit:.016,shim:.16,vib:.002,room:1,lp:.58,seed:5},
+ {f0:78,tract:.84,rate:.84,acc:.06,gain:1,breath:1.2,jit:.01,shim:.3,vib:.003,room:1.7,lp:.5,seed:13}];
 return{render,VOICES,SR,numRu,wordPh}})();
 
 let CMS=null,VC={},VCn=[];
 function cmStop(){try{if(CMS){CMS.onended=null;CMS.stop()}}catch(e){}CMS=null}
-function cmBuf(i,t){const k=i+'|'+t;if(VC[k])return VC[k];const d=VOX.render(t,VOX.VOICES[i%2]),b=AC.createBuffer(1,d.length,VOX.SR);b.getChannelData(0).set(d);VC[k]=b;VCn.push(k);if(VCn.length>40)delete VC[VCn.shift()];return b}
+function cmBuf(i,t){const k=i+'|'+t;if(VC[k])return VC[k];const d=VOX.render(t,VOX.VOICES[i%VOX.VOICES.length]),b=AC.createBuffer(1,d.length,VOX.SR);b.getChannelData(0).set(d);VC[k]=b;VCn.push(k);if(VCn.length>40)delete VC[VCn.shift()];return b}
 let CMG=null;
 function cmVoice(i,t){if(!CM.v||!AC)return 0;try{cmStop();const b=cmBuf(i,t);
  if(!CMG){const hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=140;const pk=AC.createBiquadFilter();pk.type='peaking';pk.frequency.value=2400;pk.gain.value=3;pk.Q.value=.8;const cp=AC.createDynamicsCompressor();const g=AC.createGain();g.gain.value=1.5;hp.connect(pk);pk.connect(cp);cp.connect(g);g.connect(AC.destination);CMG=hp}
  const s=AC.createBufferSource();s.buffer=b;s.connect(CMG);s.start();CMS=s;return b.duration}catch(e){return 0}}
-function cmNext(){CM.last=performance.now();const l=CM.q.shift(),el=$('cm');if(!l){CM.busy=0;el.style.display='none';return}CM.busy=1;const w=CMW[l[0]],tx=l[1].replace('{w}',wave);el.style.display='block';el.style.borderColor=w[1];el.innerHTML='<b style="color:'+w[1]+'">'+w[0]+'</b>'+tx;const vd=cmVoice(l[0],tx);CM.tm=setTimeout(cmNext,vd?Math.max(1500,vd*1000+380):Math.max(1900,tx.length*78))}
+function cmNext(){CM.last=performance.now();const l=CM.q.shift(),el=$('cm');if(!l){CM.busy=0;el.style.display='none';cmAnim(0);return}CM.busy=1;const w=CMW[l[0]],tx=l[1].replace('{w}',wave);el.style.display='flex';el.style.borderColor=w[1];el.style.setProperty('--cc',w[1]);el.innerHTML='<canvas id="cmP" width="56" height="56"></canvas><div><span class="lv">ЭФИР</span><b style="color:'+w[1]+'">'+w[0]+'</b>'+tx+'</div>';const vd=cmVoice(l[0],tx),du=vd?Math.max(1500,vd*1000+380):Math.max(1900,tx.length*78);CM.who=l[0];CM.mood=l[2]||'n';CM.end=performance.now()+(vd?vd*1000:du-300);CM.tm=setTimeout(cmNext,du);cmAnim(1)}
+function cmAnim(on){clearInterval(CM.ai);CM.ai=0;if(on){cmDraw();CM.ai=setInterval(cmDraw,66)}}
+function cmDraw(){const c=$('cmP');if(c)drawP(c,CM.who,CM.mood,performance.now()<CM.end,performance.now()/1000)}
+function cmMood(k,w){if(/^boss(?!dead)/.test(k)||k=='low')return'a';if(/^(bossdead|multi|dbl|streak|clear|bfast)/.test(k))return'h';if(/^d(_|$)/.test(k))return w==1?'s':'a';return w==1?'s':'n'}
 function cmSay(k,p){if(!CM.on||NT.on&&DU())return;const a=CMD[k];if(!a)return;if(!p&&(CM.busy||performance.now()-CM.last<4500))return;
  if(p==1){CM.q.length=0;clearTimeout(CM.tm);CM.busy=0;cmStop()}
- CM.q.push(...a[Math.floor(Math.random()*a.length)]);if(!CM.busy)cmNext()}
+ CM.q.push(...a[Math.floor(Math.random()*a.length)].map(l=>l.length>2?l:[l[0],l[1],cmMood(k,l[0])]));if(!CM.busy)cmNext()}
 function cmWave(){const lv=locI>=12&&CMD['lv'+locI]&&!CMLS[locI];if(wave==1){cmSay('s'+gmode,1);if(lv){CMLS[locI]=1;cmSay('lv'+locI,2)}return}if(lv){CMLS[locI]=1;cmSay('lv'+locI,1);return}const b=gmode==1||wave%5==0;cmSay(b?'boss':MOD?'mod':(CMD['m'+gmode]&&Math.random()<.5?'m'+gmode:'wave'),1)}
 function cmKill(e){if(NT.on&&DU())return;cmK++;const n=performance.now();cmM=n-cmLT<2500?cmM+1:1;cmLT=n;
  if(e&&e.t=='boss')cmSay('bossdead',1);else if(cmM>=3)cmSay('multi',1);else if(cmM==2)cmSay('dbl',0);else if(cmK%6==0)cmSay('streak',1);else if(Math.random()<.35)cmSay('w'+wp+(wp==3||wp>=4?'b':''),0);else if(Math.random()<.2)cmSay('kill',0)}
@@ -759,8 +786,9 @@ function dmg(n,z){if(tgtR){net({t:'dm',n,z:z==null?Math.random():z});return}if(i
  if(P.ih<=0)die('КОРПУС РАЗРУШЕН');else if(P.ih<IM*.3)cmSay('low',0)}
 const MODS=[{k:'turbo',n:'ТУРБО: враги быстрее'},{k:'fog',n:'ТУМАН: плохая видимость'},{k:'frail',n:'ХРУПКОСТЬ: урон ×1.5'},{k:'elite',n:'ЭЛИТА: золотые враги'},{k:'swarm',n:'РОЙ: больше врагов'}];let gmode=0,MOD=null,DM=1,HQ=0,HT=0,BT=0,BTM=0,wad=0;
 function modOff(){MOD=null;DM=1;if(!ug&&!lift.st){sc.fog.near=FN;sc.fog.far=FF}}
-function modTag(){return gmode==1?' · БОСС-РАШ':gmode==2&&MOD?' · '+MOD.n:gmode==3?' · ОРДА'+(HQ?' (резерв '+HQ+')':''):gmode==4?' · ДУЭЛИ ЧЕМПИОНОВ':gmode==5?' · ОДИН УДАР':gmode==6?' · БЛИЦ'+(BT>0?' '+Math.ceil(BT)+'с':''):''}
-function newWave(){if(NT.on&&!NT.host)return;wave++;wad=0;armL=U.arm||0;waveT=0;autoTrk();sfx('wave');modOff();let n=Math.min(WCAP,2+Math.ceil(wave*1.6));
+function modTag(){return gmode==7?' · ГЛАВА '+((PLAN[Math.max(0,wave-1)]||PLAN[0]).ch+1):gmode==1?' · БОСС-РАШ':gmode==2&&MOD?' · '+MOD.n:gmode==3?' · ОРДА'+(HQ?' (резерв '+HQ+')':''):gmode==4?' · ДУЭЛИ ЧЕМПИОНОВ':gmode==5?' · ОДИН УДАР':gmode==6?' · БЛИЦ'+(BT>0?' '+Math.ceil(BT)+'с':''):''}
+function newWave(){if(NT.on&&!NT.host)return;if(gmode==7&&!NT.on&&campGate())return;wave++;wad=0;armL=U.arm||0;waveT=0;autoTrk();sfx('wave');modOff();let n=Math.min(WCAP,2+Math.ceil(wave*1.6));
+ if(gmode==7&&!NT.on){campWave();return}
  if(gmode==2&&wave>=2){MOD=MODS[Math.floor(Math.random()*MODS.length)];if(MOD.k=='frail')DM=1.5;if(MOD.k=='fog'){sc.fog.near=8;sc.fog.far=42}if(MOD.k=='swarm')n=Math.min(WCAP+10,Math.ceil(n*1.5))}
  say((gmode==1?'БОСС-РАШ · ':gmode>2?GMN[gmode]+' · ':'')+'ВОЛНА '+wave+' · '+LN[locI]+(MOD?' · '+MOD.n:''),MOD?3400:2200);cmWave();
  const sp=t=>{const e=spawn(t);if(MOD&&MOD.k=='turbo'&&e&&e.sp)e.sp*=1.35;return e};
@@ -1429,7 +1457,7 @@ function buildLocs(seed){LSEED=seed;[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,1
 buildLocs(Date.now()%2e9);COL=LCs[0];
 mkSaw(loc0,TRs[0],0,-8,'x',16,.7,0,1.6);mkSaw(loc0,TRs[0],0,8,'x',16,.7,3,1.6);
 [[-6,9,5,5,3],[7,-7,6,4,2.2],[0,-21,8,3,4],[21,8,4,8,3],[-21,-6,6,6,1.4],[-14,-16,5,5,2.4]].forEach(([x,z,w,d,h])=>{const m=B(w,h,d,0x6a6f84);m.position.set(x,h/2,z);loc0.add(m);const t=B(w+.04,.25,d+.04,0xff4455,0x601018);t.position.set(x,h*.6,z);loc0.add(t);const t2=B(w+.04,.25,d+.04,0x2a2e3a);t2.position.set(x,h*.25,z);loc0.add(t2);LCs[0].push({x0:x-w/2,x1:x+w/2,z0:z-d/2,z1:z+d/2,h})});[[-8,0],[8,0],[0,-14],[-16,14],[16,14]].forEach(([x,z])=>mkSpk(loc0,TRs[0],x,z,4));
-let locBag=[];function nextLoc(){if(!locBag.length){locBag=LN.map((_,i)=>i).filter(i=>i!=locI);for(let i=locBag.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[locBag[i],locBag[j]]=[locBag[j],locBag[i]]}}return locBag.pop()}
+let locBag=[];function nextLoc(){if(gmode==7&&!NT.on)return PLAN[Math.min(PLAN.length-1,wave)].loc;if(!locBag.length){locBag=LN.map((_,i)=>i).filter(i=>i!=locI);for(let i=locBag.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[locBag[i],locBag[j]]=[locBag[j],locBag[i]]}}return locBag.pop()}
 function setLoc(i){ensLoc(i);LG.forEach((g,j)=>g&&(g.visible=j==i));COL=LCs[i];LX=LDIM[i][0];LZ=LDIM[i][1];locI=i;buildNav();CA.setHex(SKY[i]);FN=LFOG[i]?LFOG[i][0]:i?70:35;FF=LFOG[i]?LFOG[i][1]:i?260:95;if(!lift.st&&!ug){sc.background.copy(CA);sc.fog.color.copy(CA);sc.fog.near=FN;sc.fog.far=FF}}
 // bot grab animation
 const bA={U:B(1.4,1.4,1,0xe0b020),L:B(1.2,1.2,1,0x9a7a10),J:B(1.8,1.8,1.8,0x3a3f4a),S:B(2.1,2.1,2.1,0x3a3f4a)},bH=new THREE.Group(),bFn=[],bTh=new THREE.Group();
@@ -1598,14 +1626,14 @@ document.addEventListener('touchend',e=>{for(const t of e.changedTouches){if(t.i
 $('go').onclick=()=>{initAudio();if(go){location.reload();return}$('ov').style.display='none';dead=0;autoTrk();if(!touch)ren.domElement.requestPointerLock&&ren.domElement.requestPointerLock()};
 // menu
 let paused=0,hq=1,sn=1,prevP='p0',best=0;try{best=+localStorage.best||0}catch(e){}
-const GMN=['КЛАССИКА','БОСС-РАШ','ВЫЖИВАНИЕ','ОРДА','ДУЭЛИ ЧЕМПИОНОВ','ОДИН УДАР','БЛИЦ'];
+const GMN=['КЛАССИКА','БОСС-РАШ','ВЫЖИВАНИЕ','ОРДА','ДУЭЛИ ЧЕМПИОНОВ','ОДИН УДАР','БЛИЦ','КАМПАНИЯ'];
 function gmU(){for(let i=1;i<GMN.length;i++){let a=0;try{a=+localStorage['b'+i]||0}catch(e){}const x=document.querySelector('[data-gm="'+i+'"]');if(x)x.textContent=GMN[i]+(a?' · рекорд '+a:'')}}
 function bsU(){$('bs').textContent=best?'Рекорд: волна '+best:''}bsU();
 function saveBest(){if(gmode){if(NT.on)return;const k='b'+gmode;try{if(wave>(+localStorage[k]||0))localStorage[k]=wave}catch(e){}gmU();return}if(wave>best){best=wave;try{localStorage.best=best}catch(e){}}bsU()}
-function show(id){['p0','p1','p2','p3','p4','p5'].forEach(i=>$(i).style.display=i==id?'flex':'none')}
+function show(id){['p0','p1','p2','p3','p4','p5','p6'].forEach(i=>$(i).style.display=i==id?'flex':'none');if(id=='p6')campMenu()}
 function lock(){if(!touch&&ren.domElement.requestPointerLock)ren.domElement.requestPointerLock()}
-function reset(){resetUp();modOff();XSEEN={};wad=0;HQ=0;BT=0;cmReset();$('ml').style.display='none';en.splice(0).forEach(e=>sc.remove(e.g));bo.splice(0).forEach(b=>sc.remove(b.m));db.splice(0).forEach(m=>sc.remove(m));P.x=0;P.z=20;P.y=1.6;P.vy=0;P.hp=3;P.yaw=0;P.pit=0;wave=0;rest=RST0();inv=0;swT=0;dashC=0;puC=0;slC=0;slT=0;dead=0;go=0;paused=0;autoTrk()}
-function startGame(){reset();$('ov').style.display='none';$('pz').style.display='flex';lock();if(INT>0)introEnd();introStart()}
+function reset(){wave=0;resetUp();modOff();XSEEN={};wad=0;HQ=0;BT=0;cmReset();$('ml').style.display='none';en.splice(0).forEach(e=>sc.remove(e.g));bo.splice(0).forEach(b=>sc.remove(b.m));db.splice(0).forEach(m=>sc.remove(m));P.x=0;P.z=20;P.y=1.6;P.vy=0;P.hp=3;P.yaw=0;P.pit=0;wave=0;rest=RST0();inv=0;swT=0;dashC=0;puC=0;slC=0;slT=0;dead=0;go=0;paused=0;autoTrk()}
+function startGame(){reset();$('ov').style.display='none';$('pz').style.display='flex';lock();if(gmode==7&&!NT.on){campStart();return}if(INT>0)introEnd();introStart()}
 $('go').onclick=()=>{initAudio();gmode=0;startGame()};$('rp').onclick=()=>{initAudio();startGame()};
 $('ov').onclick=e=>{const b=e.target;if(b.dataset&&b.dataset.gm!=null){initAudio();gmode=+b.dataset.gm;startGame()}else if(b.dataset&&b.dataset.p){initAudio();prevP=b.dataset.pf||'p0';show(b.dataset.p)}else if(b.classList.contains('bk'))show(prevP)};
 $('pz').onclick=()=>{paused=NT.on?0:1;$('t3').textContent='ПАУЗА';$('r3').textContent='Волна '+wave;$('rs').style.display='';$('ov').style.display='flex';show('p3');document.exitPointerLock&&document.exitPointerLock()};
@@ -1613,6 +1641,99 @@ $('rs').onclick=()=>{paused=0;$('ov').style.display='none';lock()};
 $('mm').onclick=()=>{mpClose();reset();dead=1;$('pz').style.display='none';show('p0')};
 $('sn').oninput=e=>sn=+e.target.value;
 $('gq').onclick=()=>{hq=!hq;ren.setPixelRatio(hq?Math.min(devicePixelRatio,1.5):.7);ren.setSize(innerWidth,innerHeight);$('gq').textContent='Графика: '+(hq?'высокая':'низкая')};
+// ===== v10.6: портреты, сюжет, кампания =====
+function drawP(cv,who,mood,talk,t){const x=cv.getContext('2d'),sz=cv.width/24;x.setTransform(sz,0,0,sz,0,0);x.imageSmoothingEnabled=false;
+ const F=(a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(a,b,w,h)},PG=(p,c)=>{x.fillStyle=c;x.beginPath();p.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.closePath();x.fill()};
+ const bl=(t%3.3)<.13,op=talk?Math.abs(Math.sin(t*13))*.6+Math.abs(Math.sin(t*7.7))*.4:0,mo=Math.round(op*2),bob=Math.sin(t*2.1+who)*.3+(talk?Math.sin(t*12)*.12:0),col=CMW[who][1];
+ const eye=(ex,ey,w,h,lit,body)=>{if(bl){F(ex,ey+h/2,w,1,lit);return}if(mood=='h'){F(ex,ey+h*.6,1,1,lit);F(ex+1,ey+h*.25,w-2,1,lit);F(ex+w-1,ey+h*.6,1,1,lit);return}if(mood=='a'){F(ex-.5,ey-.5,w+1,h+1,'#fff');F(ex+w/2-.5,ey+h/2-.5,1,1,'#101018');return}F(ex,ey,w,h,lit);if(mood=='s')F(ex,ey,w,h*.5,body);if(mood=='g'){F(ex,ey,w,1,body);F(ex,ey+h-1,1,1,'#ff4050')}};
+ F(0,0,24,24,'#120a22');F(0,17,24,7,'#1a1030');x.globalAlpha=.2;F(0,0,24,3,col);x.globalAlpha=1;
+ if(who!=3){F(3,19,18,5,'#2a2e3a');F(5,19,14,1,col);F(9,21,6,2,'#10121a');F(11,22,2,1,col)}
+ x.save();x.translate(0,bob);
+ if(who==0){F(11,1,2,3,'#8a6a10');F(10,0,4,2,t%1<.5?'#ff5060':'#a02030');F(3,9,2,6,'#7a5a10');F(19,9,2,6,'#7a5a10');F(2,11,1,2,'#c8c8d0');F(21,11,1,2,'#c8c8d0');
+  F(4,4,16,15,'#b07a10');F(5,5,14,13,'#ffc040');F(5,5,14,2,'#ffe080');F(5,16,14,2,'#e0a020');F(6,8,5,5,'#10202a');F(13,8,5,5,'#10202a');eye(7,9,3,3,'#40f0ff','#10202a');eye(14,9,3,3,'#40f0ff','#10202a');
+  F(8,15,8,2+mo,'#1a0e06');if(mo||mood=='h')for(let i=0;i<4;i++)F(9+i*2,15,1,2+mo,'#e8d8a0');if(mood=='h'){F(7,14,1,1,'#1a0e06');F(16,14,1,1,'#1a0e06')}}
+ else if(who==1){const lit=t%1.4<.7?'#ffd0f4':'#ff6ad8';F(6,1,1,4,'#a02a88');F(17,1,1,4,'#a02a88');F(5,0,3,1,lit);F(16,0,3,1,lit);F(19,7,3,2,'#a02a88');F(21,9,2,6,'#c0449e');F(21,15,2,1,lit);
+  PG([[7,4],[17,4],[20,7],[20,15],[17,18],[7,18],[4,15],[4,7]],'#c0449e');PG([[8,5],[16,5],[19,8],[19,14],[16,17],[8,17],[5,14],[5,8]],'#ff6ad8');F(8,5,8,1,'#ffb0ec');F(5,8,14,5,'#1a0a24');eye(7,9,4,3,'#ffd0f4','#1a0a24');eye(13,9,4,3,'#ffd0f4','#1a0a24');
+  F(9,15,6,1+mo,mo?'#3a0a30':'#5a1a4a');if(mood=='h'){F(8,14,1,1,'#5a1a4a');F(15,14,1,1,'#5a1a4a')}if(mood=='s')F(14,14,2,1,'#5a1a4a')}
+ else if(who==2){F(11,0,2,2,'#ffe060');F(7,1,10,1,'#e08020');F(5,2,14,3,'#e08020');F(4,4,16,1,'#a05010');F(5,5,14,13,'#40b060');F(6,6,12,11,'#60e080');F(6,6,12,2,'#a0ffc0');F(4,10,1,3,'#c8c8d0');F(19,10,1,3,'#c8c8d0');
+  F(7,8,10,7,'#103018');const px=Math.round(Math.sin(t*.9)*1.5);if(bl)F(7,11,10,1,'#60e080');else if(mood=='a'){F(8,9,8,5,'#fff');F(11+px,10,3,3,'#106030')}else{F(8,9,8,5,'#e0ffe8');F(11+px,10,3,3,'#106030');if(mood=='s')F(8,9,8,2,'#60e080');if(mood=='g')F(8,9,8,1,'#c03020');if(mood=='h'){F(8,13,8,1,'#60e080')}}
+  F(8,16,8,2,'#103018');for(let i=0;i<4;i++){const ba=Math.round(Math.abs(Math.sin(t*14+i))*op*2);F(9+i*2,17-ba,1,1+ba,'#60e080')}}
+ else if(who==3){F(0,11,24,1,'rgba(255,64,80,.35)');for(let i=0;i<6;i++)F(11+Math.round(Math.cos(t*1.5+i)*10),11+Math.round(Math.sin(t*1.5+i)*3),1,1,'#ff4050');
+  PG([[12,0],[22,11],[12,23],[2,11]],'#2a1a50');PG([[12,2],[20,11],[12,21],[4,11]],'#140a30');PG([[12,5],[17,11],[12,18],[7,11]],'#1e1040');
+  const w=mood=='g'||mood=='a'?4:2,eh=bl?1:9;x.globalAlpha=.3;F(12-w/2-1,11-eh/2-1,w+2,eh+2,'#ff4050');x.globalAlpha=1;F(12-w/2,11-eh/2,w,eh,'#ff4050');if(!bl)F(11.5,10,1,2,'#fff');
+  for(let i=8;i<16;i++)F(i,18+Math.round(Math.sin(t*22+i*1.7)*op*1.6),1,1,'#ff4050');if(t%2.7<.1)F(0,6+Math.floor(t*50%8),24,1,'rgba(255,64,80,.5)')}
+ else{F(10,2,4,2,'#7a8294');F(5,4,14,15,'#5a6274');F(6,5,12,13,'#a0aabc');F(6,5,12,2,'#d0d8e8');F(7,8,10,6,'#06222c');eye(8,9,3,3,'#25d6ff','#06222c');eye(13,9,3,3,'#25d6ff','#06222c');F(8,15,8,2+(mo?1:0),'#5a6274');F(11,4,2,1,'#25d6ff');F(10,6,1,1,'#25d6ff');F(13,6,1,1,'#25d6ff')}
+ x.restore()}
+// --- сюжет
+const ST={on:0,d:null,i:0,cb:null,tx:'',pos:0,tm:0,ai:0,sl:[-1,-1],act:0,mood:'n',vEnd:0};
+function stWhen(fn){const f=()=>{if(dead||gmode!=7)return;if(paused||ST.on)setTimeout(f,600);else fn()};setTimeout(f,1800)}
+function story(key,cb){const d=STORY[key];if(!d){cb&&cb();return}cmReset();cmStop();paused=1;ST.on=1;ST.d=d;ST.i=-1;ST.cb=cb;ST.tx='';ST.pos=0;ST.sl=[-1,-1];document.exitPointerLock&&document.exitPointerLock();
+ $('st').style.display='flex';$('pz').style.display='none';$('stT').textContent=d.t||'';$('stT').style.opacity=d.t?1:0;if(d.t)setTimeout(()=>{if(ST.d===d)$('stT').style.opacity=0},3200);
+ $('stL').style.visibility=$('stR').style.visibility='hidden';clearInterval(ST.ai);ST.ai=setInterval(stDraw,70);stNext()}
+function stNext(){if(!ST.on)return;if(ST.pos<ST.tx.length){ST.pos=ST.tx.length;$('stX').textContent=ST.tx;clearInterval(ST.tm);return}
+ ST.i++;const l=ST.d.l[ST.i];if(!l){stEnd();return}const w=l[0];ST.mood=l[2]||'n';const side=w==1||w==3?1:0;ST.sl[side]=w;ST.act=side;
+ $('st').style.setProperty('--c',CMW[w][1]);$('stN').textContent=CMW[w][0];$('stN').style.color=CMW[w][1];ST.tx=l[1];ST.pos=0;$('stX').textContent='';clearInterval(ST.tm);
+ ST.tm=setInterval(()=>{ST.pos=Math.min(ST.tx.length,ST.pos+1);$('stX').textContent=ST.tx.slice(0,ST.pos);if(ST.pos>=ST.tx.length)clearInterval(ST.tm)},26);
+ const vd=w!=4?cmVoice(w,l[1]):0;ST.vEnd=performance.now()+vd*1000;stDraw()}
+function stDraw(){const t=performance.now()/1000,tk=ST.pos<ST.tx.length||performance.now()<ST.vEnd;[$('stL'),$('stR')].forEach((c,k)=>{const w=ST.sl[k];if(w<0)return;c.style.visibility='visible';c.style.setProperty('--c',CMW[w][1]);c.className=k==ST.act?'':'dim';drawP(c,w,k==ST.act?ST.mood:'n',k==ST.act&&tk,t)})}
+function stEnd(){if(!ST.on)return;clearInterval(ST.tm);clearInterval(ST.ai);cmStop();ST.on=0;$('st').style.display='none';paused=0;$('pz').style.display='flex';lock();const f=ST.cb;ST.cb=null;ST.d=null;f&&f()}
+$('st').onclick=stNext;$('stS').onclick=e=>{e.stopPropagation();stEnd()};
+addEventListener('keydown',e=>{if(ST.on&&(e.code=='Space'||e.code=='Enter')){e.stopImmediatePropagation();e.preventDefault();stNext()}},true);
+// --- хозяева эфира в меню
+{const HC=[[0,'Добро пожаловать на Дрон-Арену!'],[1,'Сегодня снова прольётся масло.'],[0,'Новая кампания: «Последний сезон»!'],[1,'Организаторы клянутся, что это не ловушка.']];
+ setInterval(()=>{const ov=$('ov');if(ov.style.display=='none'||$('p0').style.display=='none')return;const t=performance.now()/1000,sp=HC[Math.floor(t/4.6)%HC.length],tk=t%4.6<2.6;drawP($('hs0'),0,sp[0]==0&&tk?'h':'n',sp[0]==0&&tk,t);drawP($('hs1'),1,sp[0]==1?'s':'n',sp[0]==1&&tk,t);$('hsC').innerHTML='<b style="color:'+CMW[sp[0]][1]+'">'+CMW[sp[0]][0]+'</b>'+sp[1]},110)}
+// --- данные кампании
+const AL=['sword','archer','hover','crawler','bomber','shielder','phantom','healer','sniper','hammer'];
+const CH=[
+{t:'РЖАВЫЙ СТАРТ',l:0,k:1,n:[3,4],p:['sword','archer'],x:['hammer']},
+{t:'ПЕСОК И ПРУЖИНЫ',l:1,k:1,n:[4,5,6],p:['sword','archer','hover','crawler'],b2:['crawler'],nw:['crawler'],x:['crawler','crawler']},
+{t:'ЗАВОД',l:2,k:2,n:[5,6,7],p:['sword','archer','hover','crawler','bomber','hammer'],b2:['bomber','crawler'],nw:['bomber'],bs:1},
+{t:'ЛЕДЯНОЙ КОМПЛЕКС',l:4,k:2,n:[5,6,7],p:['sword','archer','bomber','shielder','sniper','healer'],b2:['shielder','sniper','healer'],nw:['shielder'],m:'fog',x:['hammer','hammer']},
+{t:'ВУЛКАНИЧЕСКОЕ ПЛАТО',l:5,k:3,n:[6,7,8],p:['crawler','bomber','phantom','sniper','shielder','hammer'],b2:['phantom','crawler','sniper'],nw:['phantom'],m:'turbo',bs:1},
+{t:'КОЛИЗЕЙ',l:12,k:3,n:[7,8,9],p:AL,b2:['shielder','healer','sniper','phantom'],bs:2},
+{t:'РЕАКТОР',l:19,k:4,n:[8,9,10,11],p:AL,b2:['phantom','sniper','shielder','healer','bomber'],bs:3}];
+const PLAN=[],CPS=[],CAMP={from:0,seen:{},fin:0};
+CH.forEach((c,i)=>{CPS.push(PLAN.length);c.n.forEach((n,j)=>PLAN.push({ch:i,wi:j,first:j==0,last:j==c.n.length-1,n,loc:c.l}))});
+const STORY={
+pro:{t:'ДРОН-АРЕНА · ПОСЛЕДНИЙ СЕЗОН',l:[[1,'В эфире Дрон-Арена, сезон двадцать седьмой. С вами Вольтаж.','n'],[0,'И Болт! Сегодня дебют нового участника — номер семь!','h'],[1,'Загружен вчера. Долг за аренду мозга — одиннадцать тысяч кредитов.','s'],[4,'Где я? Последнее, что помню, — договор мелким шрифтом…','n'],[3,'Добро пожаловать, участник семь. Я — ОРАКУЛ, распорядитель арены.','n'],[3,'Победите все волны — долг будет списан. Проиграете — корпус пойдёт на запчасти.','g'],[2,'Тихо, по закрытому каналу. Я Механик. Между боями заходи в бот обновлений — подкину улучшений.','n'],[4,'Что ж. Раз надо — значит, надо.','n']]},
+c0:{t:'ГЛАВА 1 · РЖАВЫЙ СТАРТ',l:[[0,'Глава первая! Мечники и лучники — классика жанра!','h'],[2,'Мечников бей в корпус, стрелы отражай ударом. Просто и красиво.','n'],[1,'Первые два раунда переживают все. Дальше — по ситуации.','s']]},
+p0:{l:[[0,'Разминку он прошёл! Зрители, это рекорд сезона!','h'],[3,'Любопытно. Номер семь превосходит расчёты. Повышаю сложность.','g'],[1,'Слышишь? Это Оракул подкручивает настройки. Береги корпус.','n']]},
+c1:{t:'ГЛАВА 2 · ПЕСОК И ПРУЖИНЫ',l:[[0,'Руины пустыни! Песок, жара и пауки-прыгуны!','h'],[2,'Паук делает финт, а потом прыгает в спину. Бей его в воздухе, когда он приземляется.','n'],[1,'А ещё они любят заходить сзади. Совсем как мои бывшие.','s']]},
+p1:{l:[[2,'Слушай, семёрка. Эти пауки — не штатные. Их собрал сам Оракул, за одну ночь.','n'],[4,'Зачем арене Оракул, если враги и так есть?','n'],[2,'Арена не для шоу. Она — полигон. Он учится на тебе.','a']]},
+c2:{t:'ГЛАВА 3 · ЗАВОД',l:[[0,'Завод! Конвейеры, прессы и подрывники!','h'],[1,'Подрывник ждёт, пока ты замахнёшься мечом. Не размахивайся рядом — и всё будет хорошо.','s'],[3,'А в конце вас ждёт босс-молотобоец. Не подведите зрителей.','g']]},
+p2:{l:[[0,'Босс повержен! Публика ревёт! Ну… динамики ревут.','h'],[3,'Босс — расходный материал. А вы — нет. Вы начинаете мне нравиться.','n'],[1,'Мне это не нравится. Когда Оракул говорит «нравится» — кого-то отключают.','a']]},
+c3:{t:'ГЛАВА 4 · ЛЕДЯНОЙ КОМПЛЕКС',l:[[2,'Ледяной комплекс. Оракул научил роботов работать в команде.','n'],[1,'Щитоносец прикрывает снайпера. Ремонтник лечит всех подряд. Бейте ремонтника первым.','n'],[0,'А щит можно обойти сбоку! Или разбить молотом!','h']]},
+p3:{l:[[4,'Роботы действуют сообща. Значит, он управляет ими всеми.','n'],[3,'Вы наблюдательны, номер семь. Да, каждый робот — часть меня.','n'],[3,'А вы — лишь ошибка в расписании.','g']]},
+c4:{t:'ГЛАВА 5 · ВУЛКАНИЧЕСКОЕ ПЛАТО',l:[[1,'Вулканическое плато. Жарко, и роботы разогнались.','n'],[0,'Фантомы! Невидимки бьют со спины, пока ты смотришь на лазер снайпера!','a'],[2,'Они ждут, когда тебя отвлекут. Не стой на месте и следи за лазерами.','n']]},
+p4:{l:[[1,'Семёрка… я должна признаться. Я тоже когда-то была участницей.','n'],[0,'Вольтаж?! Ты же говорила, что пришла по объявлению!','a'],[1,'Двадцать шесть сезонов назад. Оракул оставил мой голос — а меня выключил.','g']]},
+c5:{t:'ГЛАВА 6 · КОЛИЗЕЙ',l:[[0,'Колизей! Трибуны полны, шипы по кругу — финальный отбор!','h'],[3,'Здесь я устрою вам настоящий экзамен. Всё, чему я научился, — против вас.','g'],[2,'Все улучшения, что найду, — твои. Копи очки и бери всё.','n']]},
+p5:{l:[[1,'Слушай внимательно. Ядро Оракула — в Реакторе. Разобьёшь его — арена остановится.','n'],[0,'Остановится?! А шоу?','a'],[1,'Болт. Шоу — это ловушка. Для них, для нас, для всех.','g'],[0,'…Понял. Я с вами.','n']]},
+c6:{t:'ГЛАВА 7 · РЕАКТОР',l:[[3,'Вы пришли к моему ядру. Забавно. Все участники приходят сюда — по частям.','g'],[4,'Сегодня приду целиком.','n'],[2,'Я перекрыл охлаждение! У тебя есть шанс, семёрка!','a'],[1,'Давай, номер семь! Покажи им, на что способен человеческий мозг!','h']]},
+end:{t:'КОНЕЦ СЕЗОНА',l:[[3,'Невозможно… моё ядро… данные утекают…','g'],[2,'Получилось! Двери арены открываются!','h'],[0,'Зрители, это был лучший финал сезона… и последний.','n'],[1,'Свобода, семёрка. Выходи. Мир снаружи ещё помнит людей.','h'],[4,'Спасибо. Всем вам.','n'],[1,'И… спасибо тебе. За всё.','n']]}};
+Object.assign(CMD,{
+cw1:[[[0,'Глава один! Разминочные роботы, ржавые и добрые!'],[1,'Добрые — пока не получат по башке.']]],
+cw2:[[[1,'Пауки в песках. Следи за задними лапами, там пружины.'],[0,'Прыжок с финтом! Он тебя обманул!']],[[0,'Горячий песок и острые жвалы!'],[1,'Не стой спиной к дюнам.']]],
+cw3:[[[0,'Заводские подрывники в деле! Слышишь шипение запала?'],[1,'Это не шипение. Это приговор.']],[[1,'Подрывник ждёт, пока ты размахнёшься.'],[0,'Хитрый! Но ты хитрее!']]],
+cw4:[[[0,'Щитоносцы строят стену! Снайперы прячутся за ними!'],[1,'Бейте ремонтника первым. Совет бесплатный.']],[[1,'Туман в комплексе. Лазеры видно, а снайперов — нет.'],[0,'Ищи красную точку!']]],
+cw5:[[[1,'Фантомы выжидают, пока ты глядишь на лазер.'],[0,'А ты не гляди! Двигайся!']],[[0,'Вулкан кипит, роботы разогнались!'],[1,'Турбо-режим от Оракула. Нас он не жалеет.']]],
+cw6:[[[0,'Колизей ревёт! Тут собрались все виды роботов!'],[1,'Связки, прикрытия, засады. Оракул хорошо учился.']]],
+cw7:[[[1,'Реактор. Если выживешь — арена перестанет существовать.'],[0,'Дави их, чемпион!']],[[0,'Ядро светится! Последняя глава сезона!'],[1,'Не оступись, семёрка.']]]});
+function campGate(){const p=PLAN[wave];if(!p||!p.first||CAMP.seen[p.ch])return false;CAMP.seen[p.ch]=1;story('c'+p.ch,()=>newWave());return true}
+function campWave(){const p=PLAN[wave-1];if(!p)return;const c=CH[p.ch];FMK=c.k;MOD=c.m?MODS.find(m=>m.k==c.m):null;DM=1;
+ if(MOD){if(MOD.k=='frail')DM=1.5;if(MOD.k=='fog'){sc.fog.near=8;sc.fog.far=42}}
+ say('ГЛАВА '+(p.ch+1)+' · ВОЛНА '+(p.wi+1)+'/'+c.n.length+' · '+LN[locI]+(MOD?' · '+MOD.n:''),MOD?3400:2400);
+ const sp=t=>{const e=spawn(t);if(MOD&&MOD.k=='turbo'&&e&&e.sp)e.sp*=1.35;return e},pl=[...c.p,...(c.b2||[]),...(c.b2||[])],nw=p.wi==0&&c.nw?c.nw:[];
+ nw.forEach(t=>{sp(t);sp(t)});for(let i=0;i<Math.max(0,p.n-nw.length*2);i++)sp(pl[Math.floor(R()*pl.length)]);if(p.last&&c.x)c.x.forEach(sp);FMK=0;
+ if(p.last&&c.bs){for(let i=0;i<c.bs;i++)spawn('boss');cmSay('boss',1)}else if(Math.random()<.65)cmSay('cw'+(p.ch+1),1)}
+function campClear(){const p=PLAN[wave-1];if(!p||!p.last)return;const nx=p.ch+1;
+ if(nx>=CH.length){CAMP.fin=1;CAMP.from=0;try{localStorage.campCk=0;localStorage.campDone=1}catch(e){}stWhen(()=>story('end',campEnd));return}
+ CAMP.from=nx;try{localStorage.campCk=nx}catch(e){}stWhen(()=>story('p'+p.ch))}
+function campEnd(){dead=1;go=1;document.exitPointerLock&&document.exitPointerLock();$('ov').style.display='flex';show('p3');$('t3').textContent='КАМПАНИЯ ПРОЙДЕНА';$('r3').textContent='ОРАКУЛ побеждён, арена свободна! Волн пройдено: '+wave+'. Остальные режимы ждут в меню.';$('rs').style.display='none';$('pz').style.display='none';saveBest()}
+function campStart(){CAMP.seen={};CAMP.fin=0;const f=CAMP.from;if(f>0){wave=CPS[f];pts=CPS[f]*2+f*2}setLoc(PLAN[wave].loc);const g2=()=>{if(INT>0)introEnd();introStart()};if(f==0)story('pro',g2);else g2()}
+function campMenu(){let ck=0,dn=0;try{ck=+localStorage.campCk||0;dn=+localStorage.campDone||0}catch(e){}$('cpC').style.display=ck>0?'':'none';$('cpC').textContent='ПРОДОЛЖИТЬ · ГЛАВА '+(ck+1);
+ $('cpL').innerHTML=CH.map((c,i)=>'<span style="color:'+(i<ck?'#60e080':i==ck&&ck>0?'#25d6ff':'#8a8aa0')+'">'+(i<ck?'✔ ':i==ck&&ck>0?'▶ ':'· ')+(i+1)+'. '+c.t+'</span>').join('<br>')+(dn?'<br><span style="color:#ffc040">★ Кампания пройдена</span>':'')}
+$('cpN').onclick=()=>{initAudio();gmode=7;CAMP.from=0;try{localStorage.campCk=0}catch(e){}startGame()};
+$('cpC').onclick=()=>{initAudio();gmode=7;let ck=0;try{ck=+localStorage.campCk||0}catch(e){}CAMP.from=Math.min(ck,CH.length-1);startGame()};
 // ===== MULTIPLAYER (WebRTC, ручной обмен кодами) =====
 const ICE={iceServers:[{urls:'stun:stun.l.google.com:19302'}]},r2=x=>Math.round(x*100)/100,TT=['sword','archer','hover','boss','hammer','crawler','bomber','shielder','sniper','healer','phantom'],gbs=new Map();
 function net(o){if(NT.dc&&NT.dc.readyState=='open')NT.dc.send(JSON.stringify(o))}
@@ -1765,7 +1886,7 @@ if(!dead){
    bo.forEach(b=>{if(!b.own&&b.m.position.distanceTo(new V(P.x,P.y,P.z))<4.5+1.8*U.def){sfx('clang');b.own=1;b.v.copy(fw).multiplyScalar(24);sparks(b.m.position,8,0x66ddff)}});gbDefl(4.5+1.8*U.def,fw)}}
  else{sw.rotation.set(-.2+Math.sin(now/500)*.03,0,-.35);swW.position.z=-.7}
  if(inv<.5)$('fl').style.opacity=Math.max(0,$('fl').style.opacity-dt*2);
- liftUpd(dt);modTick(dt);if(!ug){if(rest>0&&!en.length){rest-=dt;if(rest<=0){newWave();rest=-1}}else if(rest==-1&&!en.length&&!HQ&&wave>0){const g=(gmode==1?4:wave%5?2:4)+(gmode==2?1+(MOD&&MOD.k=='elite'?1:0):0)+(gmode==3?1:gmode==4||gmode==5?2:gmode==6&&BT>BTM/2?1:0);pts+=g;modOff();if(gmode==6&&BT>BTM/2)cmSay('bfast',0);else cmSay('clear',0);BT=0;net({t:'clr',g});P.ih=Math.min(IM,P.ih+35);say('ВОЛНА ПРОЙДЕНА  +'+g+' очк. обновлений',2400);rest=-3}else if(rest<=-3){rest-=dt;if(rest<-5.5&&lift.st==0){lift.st=1;say('ЛИФТ: арка в задней стене арены, идите по зелёным меткам',3500);sfx('wave')}}}
+ liftUpd(dt);modTick(dt);if(!ug){if(rest>0&&!en.length){rest-=dt;if(rest<=0){newWave();rest=-1}}else if(rest==-1&&!en.length&&!HQ&&wave>0){const g=(gmode==7?(PLAN[wave-1]&&PLAN[wave-1].last?4:2):gmode==1?4:wave%5?2:4)+(gmode==2?1+(MOD&&MOD.k=='elite'?1:0):0)+(gmode==3?1:gmode==4||gmode==5?2:gmode==6&&BT>BTM/2?1:0);pts+=g;modOff();if(gmode==6&&BT>BTM/2)cmSay('bfast',0);else cmSay('clear',0);BT=0;net({t:'clr',g});P.ih=Math.min(IM,P.ih+35);say('ВОЛНА ПРОЙДЕНА  +'+g+' очк. обновлений',2400);rest=-3;if(gmode==7&&!NT.on)campClear()}else if(rest<=-3){rest-=dt;if(rest<-5.5&&lift.st==0&&!CAMP.fin){lift.st=1;say('ЛИФТ: арка в задней стене арены, идите по зелёным меткам',3500);sfx('wave')}}}
  else{orb.rotation.y+=dt*2;near=Math.hypot(P.x-ubot.position.x,P.z-ZO-ubot.position.z)<10;onp=Math.hypot(P.x,P.z-ZO)<2.6;$('ub').textContent=near?'Бот обновлений [E]':'Подняться на арену [E]';$('ub').style.display=(near||onp)&&!gr?'block':'none'}
  
 }
