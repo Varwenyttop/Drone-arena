@@ -9,16 +9,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Source
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '22'
 
-      - name: Setup Java 21
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: 'zulu'
           java-version: '21'
@@ -26,19 +23,18 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Встроить three.js
+      - name: Download three.js
         run: |
           curl -fL -o www/three.min.js https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js
           sed -i 's#https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js#three.min.js#' www/index.html
-          grep -c 'src="three.min.js"' www/index.html
 
-      - name: Add Android Platform
+      - name: Add Android platform
         run: npx cap add android
 
       - name: Generate App Icons
         run: npx @capacitor/assets generate --android
 
-      - name: Set Landscape, fullscreen, MainActivity
+      - name: Set Landscape and Copy Native Files
         run: |
           MF=android/app/src/main/AndroidManifest.xml
           sed -i 's#<activity#<activity android:screenOrientation="sensorLandscape"#' "$MF"
@@ -46,17 +42,8 @@ jobs:
           cp native/TtsPlugin.java android/app/src/main/java/com/dronarena/game/TtsPlugin.java
           sed -i 's#</manifest>#    <queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries>\n</manifest>#' "$MF"
 
-      - name: Sync web assets
+      - name: Sync Capacitor
         run: npx cap sync android
-
-      # ВОТ ОН, ВОЛШЕБНЫЙ БЛОК КЭШИРОВАНИЯ КЛЮЧА:
-      - name: Cache Android Debug Keystore
-        uses: actions/cache@v4
-        with:
-          path: ~/.android/debug.keystore
-          key: ${{ runner.os }}-debug-keystore-${{ github.ref }}
-          restore-keys: |
-            ${{ runner.os }}-debug-keystore-
 
       - name: Build Android APK
         run: |
